@@ -1,0 +1,344 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Light Mode Neumorphic Tokens — Soft Cool Slate Canvas */
+  --neu-bg: #e6ebf1;
+  --neu-surface: #e6ebf1;
+  --neu-surface-alt: #dde3ec;
+  --neu-shadow-dark: #c5ceda;
+  --neu-shadow-light: #f8fbff;
+  --neu-border: rgba(155, 170, 190, 0.28);
+
+  --neu-text: #1c2738;
+  --neu-text-secondary: #4a596f;
+  --neu-text-muted: #66758c;
+
+  --neu-accent: #4a6fa5;
+  --neu-accent-hover: #3d5f90;
+  --neu-accent-soft: rgba(74, 111, 165, 0.12);
+  --neu-accent-text: #ffffff;
+
+  --neu-success: #1f7a5a;
+  --neu-success-soft: rgba(31, 122, 90, 0.12);
+  --neu-warning: #a66213;
+  --neu-warning-soft: rgba(166, 98, 19, 0.13);
+  --neu-danger: #b33838;
+  --neu-danger-soft: rgba(179, 56, 56, 0.12);
+
+  --motif-stroke: rgba(74, 111, 165, 0.085);
+}
+
+.dark {
+  /* Dark Mode Neumorphic Tokens — Deep Cool Slate */
+  --neu-bg: #1e2530;
+  --neu-surface: #1e2530;
+  --neu-surface-alt: #242d3a;
+  --neu-shadow-dark: #141921;
+  --neu-shadow-light: #293342;
+  --neu-border: rgba(148, 168, 196, 0.12);
+
+  --neu-text: #eaf0f7;
+  --neu-text-secondary: #b1bfd1;
+  --neu-text-muted: #8a9ab0;
+
+  --neu-accent: #6891cb;
+  --neu-accent-hover: #7ca2d6;
+  --neu-accent-soft: rgba(104, 145, 203, 0.18);
+  --neu-accent-text: #0f1620;
+
+  --neu-success: #4db890;
+  --neu-success-soft: rgba(77, 184, 144, 0.16);
+  --neu-warning: #e0a14c;
+  --neu-warning-soft: rgba(224, 161, 76, 0.16);
+  --neu-danger: #e26d6d;
+  --neu-danger-soft: rgba(226, 109, 109, 0.16);
+
+  --motif-stroke: rgba(140, 174, 224, 0.065);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--neu-bg);
+    color: var(--neu-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--neu-bg);
+    color: var(--neu-text);
+    transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .dark body {
+    letter-spacing: 0.008em;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--neu-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Tabular numeral enforcement */
+.font-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle Indonesian geometric background motifs */
+.motif-canvas {
+  position: relative;
+  min-height: 100dvh;
+  background-color: var(--neu-bg);
+}
+
+.motif-canvas::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-repeat: repeat;
+  opacity: 1;
+}
+
+.motif-polos::before {
+  background-image: none;
+}
+
+.motif-kawung::before {
+  background-size: 56px 56px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%234A6FA5' stroke-opacity='0.065' stroke-width='1'%3E%3Cellipse cx='14' cy='14' rx='10' ry='10'/%3E%3Cellipse cx='42' cy='14' rx='10' ry='10'/%3E%3Cellipse cx='14' cy='42' rx='10' ry='10'/%3E%3Cellipse cx='42' cy='42' rx='10' ry='10'/%3E%3Ccircle cx='28' cy='28' r='1.5' fill='%234A6FA5' fill-opacity='0.06' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.dark .motif-kawung::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%238CAEE0' stroke-opacity='0.055' stroke-width='1'%3E%3Cellipse cx='14' cy='14' rx='10' ry='10'/%3E%3Cellipse cx='42' cy='14' rx='10' ry='10'/%3E%3Cellipse cx='14' cy='42' rx='10' ry='10'/%3E%3Cellipse cx='42' cy='42' rx='10' ry='10'/%3E%3Ccircle cx='28' cy='28' r='1.5' fill='%238CAEE0' fill-opacity='0.05' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.motif-parang::before {
+  background-size: 48px 48px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%234A6FA5' stroke-opacity='0.06' stroke-width='1'%3E%3Cpath d='M-6 30 Q 12 12 30 -6'/%3E%3Cpath d='M0 48 Q 24 24 48 0'/%3E%3Cpath d='M18 54 Q 36 36 54 18'/%3E%3Cpath d='M-12 12 Q 0 0 12 -12'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.dark .motif-parang::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%238CAEE0' stroke-opacity='0.05' stroke-width='1'%3E%3Cpath d='M-6 30 Q 12 12 30 -6'/%3E%3Cpath d='M0 48 Q 24 24 48 0'/%3E%3Cpath d='M18 54 Q 36 36 54 18'/%3E%3Cpath d='M-12 12 Q 0 0 12 -12'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.motif-anyaman::before {
+  background-size: 44px 44px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cg fill='none' stroke='%234A6FA5' stroke-opacity='0.055' stroke-width='1'%3E%3Cpath d='M0 22 L22 0 L44 22 L22 44 Z'/%3E%3Cpath d='M22 0 L22 44 M0 22 L44 22' stroke-opacity='0.03'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.dark .motif-anyaman::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cg fill='none' stroke='%238CAEE0' stroke-opacity='0.05' stroke-width='1'%3E%3Cpath d='M0 22 L22 0 L44 22 L22 44 Z'/%3E%3Cpath d='M22 0 L22 44 M0 22 L44 22' stroke-opacity='0.025'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.motif-megamendung::before {
+  background-size: 80px 44px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='44' viewBox='0 0 80 44'%3E%3Cg fill='none' stroke='%234A6FA5' stroke-opacity='0.06' stroke-width='1'%3E%3Cpath d='M0 22 C15 8, 25 8, 40 22 C55 36, 65 36, 80 22'/%3E%3Cpath d='M0 30 C15 16, 25 16, 40 30 C55 44, 65 44, 80 30' stroke-opacity='0.035'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.dark .motif-megamendung::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='44' viewBox='0 0 80 44'%3E%3Cg fill='none' stroke='%238CAEE0' stroke-opacity='0.05' stroke-width='1'%3E%3Cpath d='M0 22 C15 8, 25 8, 40 22 C55 36, 65 36, 80 22'/%3E%3Cpath d='M0 30 C15 16, 25 16, 40 30 C55 44, 65 44, 80 30' stroke-opacity='0.03'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Tactile Neumorphic Surfaces (Single-elevation depth discipline) */
+.neu-raised {
+  background-color: var(--neu-surface);
+  box-shadow: 6px 6px 14px var(--neu-shadow-dark), -6px -6px 14px var(--neu-shadow-light);
+}
+
+.neu-raised-sm {
+  background-color: var(--neu-surface);
+  box-shadow: 4px 4px 9px var(--neu-shadow-dark), -4px -4px 9px var(--neu-shadow-light);
+}
+
+.neu-inset {
+  background-color: var(--neu-surface);
+  box-shadow: inset 3px 3px 7px var(--neu-shadow-dark), inset -3px -3px 7px var(--neu-shadow-light);
+}
+
+.neu-inset-sm {
+  background-color: var(--neu-surface);
+  box-shadow: inset 2px 2px 5px var(--neu-shadow-dark), inset -2px -2px 5px var(--neu-shadow-light);
+}
+
+.neu-flat {
+  background-color: var(--neu-surface);
+  border: 1px solid var(--neu-border);
+}
+
+.neu-btn {
+  background-color: var(--neu-surface);
+  color: var(--neu-text);
+  box-shadow: 4px 4px 9px var(--neu-shadow-dark), -4px -4px 9px var(--neu-shadow-light);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.neu-btn:hover:not(:disabled) {
+  box-shadow: 2px 2px 6px var(--neu-shadow-dark), -2px -2px 6px var(--neu-shadow-light);
+  color: var(--neu-accent);
+}
+
+.neu-btn:active:not(:disabled) {
+  box-shadow: inset 2px 2px 5px var(--neu-shadow-dark), inset -2px -2px 5px var(--neu-shadow-light);
+  transform: scale(0.985);
+}
+
+.neu-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.neu-btn-accent {
+  background-color: var(--neu-accent);
+  color: var(--neu-accent-text);
+  box-shadow: 4px 4px 10px var(--neu-shadow-dark), -3px -3px 8px var(--neu-shadow-light);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.neu-btn-accent:hover:not(:disabled) {
+  background-color: var(--neu-accent-hover);
+}
+
+.neu-btn-accent:active:not(:disabled) {
+  transform: scale(0.985);
+  box-shadow: inset 2px 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.neu-btn-accent:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.neu-tab-active {
+  background-color: var(--neu-surface);
+  color: var(--neu-accent);
+  box-shadow: inset 3px 3px 6px var(--neu-shadow-dark), inset -3px -3px 6px var(--neu-shadow-light);
+  font-weight: 600;
+}
+
+.neu-input {
+  background-color: var(--neu-surface);
+  color: var(--neu-text);
+  box-shadow: inset 2.5px 2.5px 6px var(--neu-shadow-dark), inset -2.5px -2.5px 6px var(--neu-shadow-light);
+  transition: box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.neu-input::placeholder {
+  color: var(--neu-text-muted);
+}
+
+.neu-input:focus {
+  outline: none;
+  box-shadow: inset 3px 3px 7px var(--neu-shadow-dark),
+    inset -3px -3px 7px var(--neu-shadow-light),
+    0 0 0 2px var(--neu-accent);
+}
+
+/* Safe area helper for iOS notched devices */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* Hairline divider */
+.neu-divider {
+  border-color: var(--neu-border);
+}
+
+/* Custom subtle scrollbars */
+.neu-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.neu-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.neu-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--neu-shadow-dark);
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Isolated Thermal Receipt Printing */
+#thermal-print-root {
+  display: none;
+}
+
+@media print {
+  @page {
+    margin: 4mm;
+    size: auto;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    min-height: auto !important;
+    height: auto !important;
+  }
+
+  #root {
+    display: none !important;
+  }
+
+  #thermal-print-root {
+    display: block !important;
+    width: 100% !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-family: "JetBrains Mono", "Courier New", Courier, monospace !important;
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+  }
+
+  #thermal-print-root .receipt-58 {
+    width: 52mm;
+    margin: 0 auto;
+  }
+
+  #thermal-print-root .receipt-80 {
+    width: 72mm;
+    margin: 0 auto;
+  }
+}

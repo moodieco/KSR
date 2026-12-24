@@ -1,0 +1,6 @@
+{
+  "name": "Kasir UMKM — POS Minimalis",
+  "description": "Aplikasi kasir (Point of Sale) offline-first bergaya neomorfik minimalis untuk UMKM Indonesia. Mendukung Android, iOS, macOS, dan Windows sebagai PWA.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
